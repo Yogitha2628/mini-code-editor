@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Online Code Editor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #252526;
+            padding: 15px;
+            box-sizing: border-box;
+            border-right: 2px solid #333;
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .theme-btn {
+            background: #333;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea {
+            width: 100%;
+            height: 33.3%;
+            padding: 10px;
+            background: #1e1e1e;
+            color: white;
+            border: none;
+            resize: none;
+        }
+
+        iframe {
+            flex: 1;
+            border: none;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h3>⚙ Mini Code Editor</h3>
+    <button class="theme-btn" onclick="toggleTheme()">Toggle Theme</button>
+    <button class="theme-btn" onclick="shareApp()">Share Application</button>
+    <button class="theme-btn" onclick="downloadFiles()">Download Code</button>
+</div>
+
+<div class="container">
+    <div class="editor-container">
+        <textarea id="htmlCode" placeholder="HTML code..."></textarea>
+        <textarea id="cssCode" placeholder="CSS code..."></textarea>
+        <textarea id="jsCode" placeholder="JS code..."></textarea>
+    </div>
+    <iframe id="preview"></iframe>
+</div>
+
+<script>
+    const htmlBox = document.getElementById("htmlCode");
+    const cssBox = document.getElementById("cssCode");
+    const jsBox = document.getElementById("jsCode");
+    const preview = document.getElementById("preview");
+
+    function updatePreview() {
+        preview.srcdoc =
+            htmlBox.value +
+            "<style>" + cssBox.value + "</style>" +
+            "<script>" + jsBox.value + "<\/script>";
+    }
+
+    htmlBox.onkeyup = cssBox.onkeyup = jsBox.onkeyup = updatePreview;
+
+    let dark = true;
+    function toggleTheme() {
+        dark = !dark;
+        document.body.style.background = dark ? "#1e1e1e" : "white";
+        document.body.style.color = dark ? "white" : "black";
+    }
+
+    /* ✅ REAL APPLICATION LINK (after hosting) */
+    function shareApp() {
+        const appLink = "YOUR_APP_LINK_HERE"; // e.g. https://username.github.io/mini-code-editor/
+
+        navigator.clipboard.writeText(appLink)
+            .then(() => alert("Application link copied successfully!"))
+            .catch(() => alert("Copy failed"));
+    }
+
+    function downloadFiles() {
+        const download = (data, name, type) => {
+            const file = new Blob([data], { type });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(file);
+            a.download = name;
+            a.click();
+        };
+
+        download(htmlBox.value, "index.html", "text/html");
+        download(cssBox.value, "style.css", "text/css");
+        download(jsBox.value, "script.js", "text/javascript");
+    }
+</script>
+
+</body>
+</html>
